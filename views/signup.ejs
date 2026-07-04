@@ -1,0 +1,53 @@
+<%- include('partials/header') %>
+
+<h1 class="page-title" style="text-align:center;">Jisajili &mdash; Sign Up</h1>
+<p class="page-subtitle" style="text-align:center;">Create your voter account. Haraka haraka haina baraka &mdash; take your time and fill in accurate details!</p>
+
+<div class="form-card wide">
+  <form action="/signup" method="POST" data-validate>
+    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 0 20px;">
+      <div>
+        <label for="full_name">Full Name</label>
+        <input type="text" id="full_name" name="full_name" placeholder="e.g. Wanjiru Kamau" required data-label="Full name">
+      </div>
+      <div>
+        <label for="id_number">Reg Number / Staff ID</label>
+        <input type="text" id="id_number" name="id_number" placeholder="e.g. BBIT2301" required data-label="ID number">
+      </div>
+      <div>
+        <label for="email">University Email</label>
+        <input type="email" id="email" name="email" placeholder="you@strathmore.edu" required data-label="Email">
+      </div>
+      <div>
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="07XX XXX XXX">
+      </div>
+      <div>
+        <label for="user_type">I am a</label>
+        <select id="user_type" name="user_type" required>
+          <option value="student">Student</option>
+          <option value="staff">Staff</option>
+        </select>
+      </div>
+      <div>
+        <label for="school_or_dept">School / Department</label>
+        <input type="text" id="school_or_dept" name="school_or_dept" placeholder="e.g. Faculty of Informatics">
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Min. 8 characters" required data-label="Password">
+      </div>
+      <div>
+        <label for="confirm_password">Confirm Password</label>
+        <input type="password" id="confirm_password" name="confirm_password" placeholder="Retype password" required data-label="Confirm password">
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block" style="margin-top:22px;">Jisajili &mdash; Create Account</button>
+  </form>
+  <p style="text-align:center; margin-top:18px;" class="muted">
+    Already registered? <a href="/login">Ingia hapa &mdash; Log in here</a>
+  </p>
+</div>
+
+<%- include('partials/footer') %>

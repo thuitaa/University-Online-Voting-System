@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+
+<h1 class="page-title" style="text-align:center;">Ingia &mdash; Log In</h1>
+<p class="page-subtitle" style="text-align:center;">Karibu tena! Welcome back to Strath KURA.</p>
+
+<div class="form-card">
+  <form action="/login" method="POST" data-validate>
+    <label for="id_number">Reg Number / Staff ID / Email</label>
+    <input type="text" id="id_number" name="id_number" placeholder="e.g. BBIT2201 or your email" required data-label="ID number or email">
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" required data-label="Password">
+
+    <button type="submit" class="btn btn-primary btn-block" style="margin-top:22px;">Ingia &mdash; Log In</button>
+  </form>
+  <p style="text-align:center; margin-top:18px;" class="muted">
+    Don't have an account? <a href="/signup">Jisajili hapa &mdash; Sign up here</a>
+  </p>
+</div>
+
+<%- include('partials/footer') %>

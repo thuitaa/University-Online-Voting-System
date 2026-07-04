@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+
+<h1 class="page-title">Piga Kura &mdash; Cast Your Vote</h1>
+
+<div class="secret-note">
+  🔒 Your ballot is completely anonymous. We record only that you voted &mdash; never who you voted for.
+  Not even an admin with full database access can trace a vote back to you.
+</div>
+
+<% if (!election) { %>
+  <div class="empty-state">There is no election open for voting right now. Rudi tena baadaye!</div>
+<% } else if (ballot.length === 0) { %>
+  <div class="empty-state">No positions are available to vote on yet.</div>
+<% } else { %>
+  <% ballot.forEach(item => { %>
+    <div class="ballot-position">
+      <h2><%= item.position.title %></h2>
+      <p class="muted"><%= item.position.description %></p>
+
+      <% if (item.alreadyVoted) { %>
+        <span class="voted-stamp">✔ IMEPIGWA KURA &mdash; You already voted for this position</span>
+      <% } else if (item.candidates.length === 0) { %>
+        <p class="muted">No approved candidates for this position yet.</p>
+      <% } else { %>
+        <form action="/vote/<%= item.position.position_id %>" method="POST" class="vote-form">
+          <div class="ballot-choices">
+            <% item.candidates.forEach(c => { %>
+              <label class="ballot-choice">
+                <input type="radio" name="candidate_id" value="<%= c.candidate_id %>">
+                <img class="photo" src="<%= c.photo_path %>" alt="<%= c.full_name %>">
+                <strong><%= c.full_name %></strong>
+                <div class="slogan">&ldquo;<%= c.slogan %>&rdquo;</div>
+              </label>
+            <% }) %>
+          </div>
+          <button type="submit" class="btn btn-primary">Piga Kura Sasa &mdash; Cast This Vote</button>
+        </form>
+      <% } %>
+    </div>
+  <% }) %>
+<% } %>
+
+<%- include('partials/footer') %>

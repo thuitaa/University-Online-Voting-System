@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+
+<h1 class="page-title">Matokeo &mdash; Live Results</h1>
+<p class="page-subtitle">Tally is updated in real time as votes come in. Individual voters are never identified.</p>
+
+<% const positions = Object.keys(grouped); %>
+<% if (positions.length === 0) { %>
+  <div class="empty-state">No results to show yet.</div>
+<% } else { %>
+  <% positions.forEach(pos => { %>
+    <h2 style="margin-top:30px; color: var(--navy-deep);"><%= pos %></h2>
+    <table class="data-table" style="margin-bottom: 30px;">
+      <thead>
+        <tr><th>Candidate</th><th>Slogan</th><th>Votes</th></tr>
+      </thead>
+      <tbody>
+        <% grouped[pos].forEach(row => { %>
+          <tr>
+            <td><%= row.candidate_name %></td>
+            <td class="muted">&ldquo;<%= row.slogan %>&rdquo;</td>
+            <td><strong><%= row.total_votes %></strong></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% }) %>
+<% } %>
+
+<%- include('partials/footer') %>

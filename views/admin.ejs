@@ -1,0 +1,148 @@
+<%- include('partials/header') %>
+
+<h1 class="page-title">Admin Dashboard</h1>
+<p class="page-subtitle">Manage voters, verify candidates, run elections &mdash; Uongozi ni dhamana!</p>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="tab-users">Users</button>
+  <button class="tab-btn" data-tab="tab-candidates">Candidate Applications</button>
+  <button class="tab-btn" data-tab="tab-elections">Elections</button>
+  <button class="tab-btn" data-tab="tab-audit">Audit Log</button>
+</div>
+
+<!-- ===================== USERS TAB ===================== -->
+<div class="tab-panel active" id="tab-users">
+  <table class="data-table">
+    <thead>
+      <tr><th>Name</th><th>ID</th><th>Email</th><th>Type</th><th>Role</th><th>Verified</th><th>Active</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% users.forEach(u => { %>
+        <tr>
+          <td><%= u.full_name %></td>
+          <td><%= u.id_number %></td>
+          <td><%= u.email %></td>
+          <td><%= u.user_type %></td>
+          <td><span class="badge-pill badge-approved"><%= u.role.replace('_',' ') %></span></td>
+          <td>
+            <% if (u.is_verified) { %><span class="badge-pill badge-verified">Yes</span>
+            <% } else { %><span class="badge-pill badge-pending">No</span><% } %>
+          </td>
+          <td>
+            <% if (u.is_active) { %><span class="badge-pill badge-approved">Active</span>
+            <% } else { %><span class="badge-pill badge-inactive">Disabled</span><% } %>
+          </td>
+          <td style="min-width:220px;">
+            <% if (!u.is_verified) { %>
+              <form action="/admin/users/<%= u.user_id %>/verify" method="POST" style="display:inline;">
+                <button class="btn btn-sm btn-success">Verify</button>
+              </form>
+            <% } %>
+            <% const targetIsAdminOrAbove = u.role === 'admin' || u.role === 'super_admin'; %>
+            <% if (!targetIsAdminOrAbove || isSuperAdmin) { %>
+              <form action="/admin/users/<%= u.user_id %>/toggle-active" method="POST" style="display:inline;">
+                <button class="btn btn-sm <%= u.is_active ? 'btn-danger' : 'btn-navy' %>">
+                  <%= u.is_active ? 'Disable' : 'Enable' %>
+                </button>
+              </form>
+            <% } %>
+            <% if (isSuperAdmin && u.role !== 'super_admin') { %>
+              <% if (u.role === 'admin') { %>
+                <form action="/admin/users/<%= u.user_id %>/revoke-admin" method="POST" style="display:inline;">
+                  <button class="btn btn-sm btn-danger">Revoke Admin</button>
+                </form>
+              <% } else { %>
+                <form action="/admin/users/<%= u.user_id %>/grant-admin" method="POST" style="display:inline;">
+                  <button class="btn btn-sm btn-navy">Make Admin</button>
+                </form>
+              <% } %>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<!-- ===================== CANDIDATES TAB ===================== -->
+<div class="tab-panel" id="tab-candidates">
+  <table class="data-table">
+    <thead>
+      <tr><th>Candidate</th><th>Position</th><th>Slogan</th><th>Docs</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% candidates.forEach(c => { %>
+        <tr>
+          <td><%= c.full_name %> <br><span class="muted"><%= c.id_number %></span></td>
+          <td><%= c.position_title %></td>
+          <td>&ldquo;<%= c.slogan %>&rdquo;</td>
+          <td>
+            <a href="<%= c.photo_path %>" target="_blank">Photo</a> &middot;
+            <a href="<%= c.transcript_path %>" target="_blank">Transcript</a>
+          </td>
+          <td><span class="badge-pill badge-<%= c.status %>"><%= c.status %></span></td>
+          <td style="min-width:200px;">
+            <% if (c.status === 'pending') { %>
+              <form action="/admin/candidates/<%= c.candidate_id %>/approve" method="POST" style="display:inline;">
+                <button class="btn btn-sm btn-success">Approve</button>
+              </form>
+              <form action="/admin/candidates/<%= c.candidate_id %>/reject" method="POST" style="display:inline;">
+                <input type="hidden" name="rejection_reason" value="Did not meet eligibility criteria">
+                <button class="btn btn-sm btn-danger">Reject</button>
+              </form>
+            <% } else { %>
+              <span class="muted">Reviewed</span>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<!-- ===================== ELECTIONS TAB ===================== -->
+<div class="tab-panel" id="tab-elections">
+  <table class="data-table">
+    <thead><tr><th>Title</th><th>Year</th><th>Status</th><th>Window</th><th>Actions</th></tr></thead>
+    <tbody>
+      <% elections.forEach(e => { %>
+        <tr>
+          <td><%= e.title %></td>
+          <td><%= e.academic_year %></td>
+          <td><span class="badge-pill badge-<%= e.status === 'open' ? 'approved' : (e.status === 'closed' ? 'rejected' : 'pending') %>"><%= e.status %></span></td>
+          <td class="muted"><%= new Date(e.start_date).toDateString() %> &mdash; <%= new Date(e.end_date).toDateString() %></td>
+          <td>
+            <form action="/admin/elections/<%= e.election_id %>/status" method="POST" style="display:flex; gap:6px;">
+              <select name="status" style="width:auto;">
+                <option value="upcoming" <%= e.status==='upcoming'?'selected':'' %>>Upcoming</option>
+                <option value="open" <%= e.status==='open'?'selected':'' %>>Open</option>
+                <option value="closed" <%= e.status==='closed'?'selected':'' %>>Closed</option>
+              </select>
+              <button class="btn btn-sm btn-navy">Update</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<!-- ===================== AUDIT LOG TAB ===================== -->
+<div class="tab-panel" id="tab-audit">
+  <table class="data-table">
+    <thead><tr><th>When</th><th>Admin</th><th>Action</th><th>Table</th><th>Target ID</th></tr></thead>
+    <tbody>
+      <% auditLog.forEach(l => { %>
+        <tr>
+          <td class="muted"><%= new Date(l.created_at).toLocaleString() %></td>
+          <td><%= l.admin_name || 'System' %></td>
+          <td><%= l.action %></td>
+          <td><%= l.target_table %></td>
+          <td><%= l.target_id %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/footer') %>

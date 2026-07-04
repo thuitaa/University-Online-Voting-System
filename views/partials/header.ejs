@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Strath KURA</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-flash-success="<%= typeof flashSuccess !== 'undefined' && flashSuccess ? flashSuccess : '' %>"
+      data-flash-error="<%= typeof flashError !== 'undefined' && flashError ? flashError : '' %>">
+
+<div id="toast-container"></div>
+<div class="flag-stripe"></div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="/" class="brand">
+      <span class="badge">KURA</span>
+      <span>Strath KURA<small>Strathmore University &middot; Sauti Yako, Uchaguzi Wako</small></span>
+    </a>
+    <nav class="menu">
+      <a href="/">Home</a>
+      <a href="/results">Results</a>
+      <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+        <a href="/vote">Vote</a>
+        <a href="/candidate-registration">Run as Candidate</a>
+        <a href="/my-account">My Account</a>
+        <% if (currentUser.role === 'admin' || currentUser.role === 'super_admin') { %>
+          <a href="/admin">Admin Panel</a>
+        <% } %>
+        <span class="role-pill"><%= currentUser.role.replace('_',' ') %></span>
+        <a href="/logout" class="cta">Log Out</a>
+      <% } else { %>
+        <a href="/login">Log In</a>
+        <a href="/signup" class="cta">Sign Up</a>
+      <% } %>
+    </nav>
+  </div>
+</header>
+
+<main class="container">

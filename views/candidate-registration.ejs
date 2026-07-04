@@ -1,0 +1,62 @@
+<%- include('partials/header') %>
+
+<h1 class="page-title">Jiandikishe Kama Mgombea &mdash; Candidate Registration</h1>
+<p class="page-subtitle">Ready to lead? Fill in the form below. All applications are reviewed by the electoral admin before appearing on the ballot.</p>
+
+<% if (!currentUser.is_verified) { %>
+  <div class="empty-state">
+    Your account is not yet verified. Please wait for an admin to verify your eligibility
+    before applying as a candidate.
+  </div>
+<% } else if (!election) { %>
+  <div class="empty-state">There is no open election accepting candidate applications right now.</div>
+<% } else if (existingApplication) { %>
+  <div class="form-card wide">
+    <h2>Your Application Status</h2>
+    <p>Position: <strong><%= positions.find(p => p.position_id === existingApplication.position_id)?.title %></strong></p>
+    <p>Status: <span class="badge-pill badge-<%= existingApplication.status %>"><%= existingApplication.status %></span></p>
+    <% if (existingApplication.status === 'rejected') { %>
+      <p class="muted">Reason: <%= existingApplication.rejection_reason %></p>
+    <% } %>
+    <p class="muted">You may only apply once per position per election.</p>
+  </div>
+<% } else { %>
+  <div class="form-card wide">
+    <form action="/candidate-registration" method="POST" enctype="multipart/form-data" data-validate>
+      <input type="hidden" name="election_id" value="<%= election.election_id %>">
+
+      <label for="position_id">Position You're Running For</label>
+      <select id="position_id" name="position_id" required>
+        <% positions.forEach(p => { %>
+          <option value="<%= p.position_id %>"><%= p.title %></option>
+        <% }) %>
+      </select>
+
+      <label for="slogan">Campaign Slogan (max 150 characters &mdash; Swahili welcome!)</label>
+      <input type="text" id="slogan" name="slogan" maxlength="150" placeholder="e.g. Maendeleo Kwa Vitendo!" required data-label="Slogan">
+
+      <label for="manifesto">Manifesto</label>
+      <textarea id="manifesto" name="manifesto" placeholder="What will you do for the student body?" required data-label="Manifesto"></textarea>
+
+      <label for="photo">Candidate Photo (JPG/PNG/WEBP, max 5MB)</label>
+      <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png,.webp" required data-label="Photo">
+      <img id="photo-preview" style="display:none; margin-top:10px; width:100px; height:100px; object-fit:cover; border-radius:50%; border:3px solid var(--gold);">
+
+      <label for="transcript">Academic Transcript (PDF only, for eligibility verification)</label>
+      <input type="file" id="transcript" name="transcript" accept=".pdf" required data-label="Transcript">
+      <p class="field-hint">Your transcript is used only to verify your GPA and standing. It is not shown publicly.</p>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="eligibility_confirm" name="eligibility_confirm" required data-label="Eligibility confirmation">
+        <label for="eligibility_confirm" style="margin:0; font-weight:500;">
+          I confirm I meet Strathmore's candidacy requirements (minimum GPA, good academic standing,
+          no active disciplinary case), and that the documents I've uploaded are genuine.
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" style="margin-top:10px;">Wasilisha &mdash; Submit Application</button>
+    </form>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

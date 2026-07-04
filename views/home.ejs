@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <h1>Karibu Strath KURA</h1>
+  <div class="slogan">"Kura yako, sauti yako!" &mdash; Your vote, your voice.</div>
+  <p class="lede">
+    The official Strathmore University Students' Council e-voting platform.
+    Secure, transparent, and built to keep your ballot completely secret &mdash;
+    only your voice counts, and no one can trace it back to you.
+  </p>
+  <div class="hero-actions">
+    <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+      <a href="/vote" class="btn btn-primary">Piga Kura &mdash; Vote Now</a>
+    <% } else { %>
+      <a href="/signup" class="btn btn-primary">Jisajili &mdash; Register to Vote</a>
+      <a href="/login" class="btn btn-outline">Log In</a>
+    <% } %>
+  </div>
+</section>
+
+<% if (election) { %>
+  <div class="section-heading">
+    <h2 class="page-title"><%= election.title %> &mdash; <%= election.academic_year %></h2>
+    <span class="badge-pill badge-<%= election.status === 'open' ? 'approved' : (election.status === 'closed' ? 'rejected' : 'pending') %>">
+      <%= election.status %>
+    </span>
+  </div>
+  <p class="muted"><%= election.description %></p>
+  <p class="muted">Voting window: <%= new Date(election.start_date).toDateString() %> &mdash; <%= new Date(election.end_date).toDateString() %></p>
+
+  <h3 style="margin-top:36px;">Meet This Year's Candidates</h3>
+  <% if (candidates.length === 0) { %>
+    <div class="empty-state">No candidates have been approved yet. Check back soon &mdash; Uchaguzi unakuja!</div>
+  <% } else { %>
+    <div class="grid">
+      <% candidates.forEach(c => { %>
+        <div class="card candidate-card">
+          <img class="photo" src="<%= c.photo_path %>" alt="<%= c.full_name %>">
+          <div class="position"><%= c.position_title %></div>
+          <h3><%= c.full_name %></h3>
+          <div class="slogan">&ldquo;<%= c.slogan %>&rdquo;</div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+<% } else { %>
+  <div class="empty-state">No election has been scheduled yet. Rudi tena baadaye &mdash; check back later!</div>
+<% } %>
+
+<%- include('partials/footer') %>

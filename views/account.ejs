@@ -1,0 +1,68 @@
+<%- include('partials/header') %>
+
+<h1 class="page-title">Akaunti Yangu &mdash; My Account</h1>
+
+<div class="grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 30px;">
+  <div class="card">
+    <h3 style="margin-top:0;">Profile</h3>
+    <p><strong><%= user.full_name %></strong></p>
+    <p class="muted"><%= user.id_number %> &middot; <%= user.email %></p>
+    <p>
+      Verification status:
+      <% if (user.is_verified) { %>
+        <span class="badge-pill badge-verified">Verified</span>
+      <% } else { %>
+        <span class="badge-pill badge-pending">Pending Verification</span>
+      <% } %>
+    </p>
+    <p>Role: <span class="badge-pill badge-approved"><%= user.role.replace('_',' ') %></span></p>
+
+    <form action="/my-account/edit" method="POST" data-validate style="margin-top:20px;">
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" value="<%= user.phone || '' %>">
+      <label for="school_or_dept">School / Department</label>
+      <input type="text" id="school_or_dept" name="school_or_dept" value="<%= user.school_or_dept || '' %>">
+      <button type="submit" class="btn btn-navy" style="margin-top:16px;">Save Changes</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Run for Office</h3>
+    <p class="muted">Want to represent your peers? Register as a candidate below.</p>
+    <a href="/candidate-registration" class="btn btn-primary">Register as Candidate</a>
+
+    <h4 style="margin-top:26px;">My Voting Activity</h4>
+    <% if (votingHistory.length === 0) { %>
+      <p class="muted">You haven't voted in any position yet this election.</p>
+    <% } else { %>
+      <ul>
+        <% votingHistory.forEach(v => { %>
+          <li><%= v.position_title %> &mdash; voted <%= new Date(v.voted_at).toDateString() %></li>
+        <% }) %>
+      </ul>
+      <p class="field-hint">We only show that you voted, never which candidate you chose &mdash; that stays secret.</p>
+    <% } %>
+  </div>
+</div>
+
+<h3>My Candidacy Applications</h3>
+<% if (applications.length === 0) { %>
+  <p class="muted">You have not applied to run in any election.</p>
+<% } else { %>
+  <table class="data-table">
+    <thead><tr><th>Election</th><th>Position</th><th>Slogan</th><th>Status</th><th>Applied</th></tr></thead>
+    <tbody>
+      <% applications.forEach(a => { %>
+        <tr>
+          <td><%= a.election_title %></td>
+          <td><%= a.position_title %></td>
+          <td>&ldquo;<%= a.slogan %>&rdquo;</td>
+          <td><span class="badge-pill badge-<%= a.status %>"><%= a.status %></span></td>
+          <td class="muted"><%= new Date(a.applied_at).toDateString() %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('partials/footer') %>
