@@ -7,7 +7,7 @@ const fs = require('fs');
 const pool = require('../config/db');
 const { requireLogin } = require('../middleware/auth');
 
-// ---------- File upload config ----------
+
 const photoDir = path.join(__dirname, '..', 'public', 'uploads', 'photos');
 const transcriptDir = path.join(__dirname, '..', 'public', 'uploads', 'transcripts');
 
@@ -40,7 +40,7 @@ const upload = multer({
   limits: { fileSize: 5 * 1024 * 1024 } // 5MB
 });
 
-// ---------- Candidate registration page ----------
+//Candidate registration page 
 router.get('/candidate-registration', requireLogin, async (req, res) => {
   try {
     const [elections] = await pool.query(
