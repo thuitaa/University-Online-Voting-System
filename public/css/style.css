@@ -1,15 +1,4 @@
-/* =====================================================================
-   STRATH KURA — stylesheet
-   Palette (inspired by strathmore.edu + the Kenyan flag):
-     --navy      #0A2A55  primary brand
-     --navy-deep #071B38  headers / footer
-     --gold      #D4A017  accent, buttons, highlights
-     --gold-soft #F4C94C  hover state
-     --flag-red  #BE1E2D  errors / danger
-     --flag-green#0A7D3E  success / verified
-     --cream     #F7F5F0  page background
-     --ink       #1E2430  body text
-   ===================================================================== */
+/*STRATH KURA — stylesheet*/
 
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap');
 
@@ -55,7 +44,7 @@ img { max-width: 100%; display: block; }
   );
 }
 
-/* ---------- Header / Nav ---------- */
+/*  Header / Nav */
 header.site-header {
   background: var(--navy-deep);
   color: #fff;
@@ -197,7 +186,7 @@ main.container {
 .candidate-card .position { color: var(--gold); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em;}
 .candidate-card .slogan { font-style: italic; color: #55606E; margin: 10px 0; }
 
-/* ---------- Buttons ---------- */
+/* Buttons */
 .btn {
   display: inline-block;
   padding: 11px 22px;
@@ -220,7 +209,7 @@ main.container {
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .btn-block { width: 100%; }
 
-/* ---------- Forms ---------- */
+/* Forms */
 .form-card {
   background: #fff;
   border: 1px solid var(--border);
@@ -257,7 +246,7 @@ textarea { resize: vertical; min-height: 100px; }
 .checkbox-row { display: flex; align-items: flex-start; gap: 8px; margin: 18px 0; }
 .checkbox-row input { width: auto; margin-top: 4px; }
 
-/* ---------- Tables ---------- */
+/*Tables*/
 table.data-table {
   width: 100%;
   border-collapse: collapse;
@@ -296,7 +285,7 @@ table.data-table tr:hover td { background: #FBF8F0; }
 .badge-approved, .badge-verified { background: #DCF3E4; color: var(--flag-green); }
 .badge-rejected, .badge-inactive { background: #F8D9DC; color: var(--flag-red); }
 
-/* ---------- Tabs (admin) ---------- */
+/*Tabs (admin)*/
 .tabs { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; border-bottom: 2px solid var(--border); }
 .tab-btn {
   background: none; border: none; cursor: pointer;
@@ -307,7 +296,7 @@ table.data-table tr:hover td { background: #FBF8F0; }
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
 
-/* ---------- Ballot (voting page) ---------- */
+/*Ballot (voting page)*/
 .ballot-position {
   background: #fff;
   border: 1px solid var(--border);
@@ -349,7 +338,7 @@ table.data-table tr:hover td { background: #FBF8F0; }
   padding: 8px 16px; border-radius: 30px; font-size: 0.85rem; letter-spacing: 0.03em;
 }
 
-/* ---------- Alerts / toast popups ---------- */
+/*Alerts / toast popups */
 #toast-container {
   position: fixed;
   top: 20px; right: 20px;
@@ -371,7 +360,7 @@ table.data-table tr:hover td { background: #FBF8F0; }
 @keyframes toast-in { from { transform: translateX(30px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 @keyframes toast-out { to { transform: translateX(30px); opacity: 0; height: 0; padding: 0; margin: 0; } }
 
-/* ---------- Footer ---------- */
+/*Footer*/
 footer.site-footer {
   background: var(--navy-deep);
   color: #B9C2CF;
@@ -382,7 +371,7 @@ footer.site-footer {
 }
 footer.site-footer .tagline { color: var(--gold-soft); font-weight: 600; margin-bottom: 6px; }
 
-/* ---------- Misc ---------- */
+/*Misc*/
 .section-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
 .muted { color: #77808C; }
 .empty-state { text-align: center; padding: 50px 20px; color: #77808C; }
