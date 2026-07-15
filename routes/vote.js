@@ -1,16 +1,4 @@
 // routes/vote.js
-// This is the most sensitive file in the app: it must let a person prove
-// "I voted" without ever letting anyone (including an admin with full DB
-// access) reconstruct "I voted FOR X".
-//
-// How secrecy is achieved:
-//   1. `has_voted` records ONLY (user_id, position_id) -> stops double
-//      voting. It never touches the candidate they picked.
-//   2. `votes` records ONLY (position_id, candidate_id, random token).
-//      It has no user_id column and no foreign key to `users` at all.
-//   3. Both inserts happen inside a single database transaction, so a
-//      vote is either fully counted or not recorded at all — but the
-//      two tables are still structurally unlinked to each other.
 const express = require('express');
 const router = express.Router();
 const { v4: uuidv4 } = require('uuid');
